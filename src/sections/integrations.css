@@ -1,0 +1,61 @@
+.pf-connect { overflow: clip; background: white; text-align: center; }
+.pf-orbit {
+  position: relative;
+  width: min(740px, 100% - 68px);
+  aspect-ratio: 1;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle, transparent 25%, color-mix(in srgb, var(--tint) 56%, white) 48%, transparent 69%);
+}
+.pf-connect--compact .pf-orbit { max-width: 622px; }
+.pf-orbit .section-title { margin: 0; max-width: 47%; text-wrap: balance; }
+.pf-orbit__ring {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.pf-orbit__ring--1 {
+  inset: 15%;
+  border-color: color-mix(in srgb, var(--accent) 25%, white);
+}
+.pf-orbit__point { position: absolute; width: 0; height: 0; }
+.pf-orbit__tool {
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  background: white;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  width: clamp(50px, 6vw, 74px);
+  aspect-ratio: 1;
+  box-shadow: 0 4px 13px #17234c0d, 0 1px 2px #17234c06;
+}
+.pf-orbit__tool svg { width: 46%; }
+.pf-orbit__tool[aria-pressed='true'] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 5px var(--tint), 0 5px 22px #17234c1c;
+}
+.pf-orbit__tool:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; }
+.pf-orbit__copy { margin-top: 24px; width: min(46%, 310px); min-height: 112px; }
+.pf-orbit__copy strong { font-size: 16px; font-weight: 600; color: var(--accent); }
+.pf-orbit__copy .body-text { margin: 6px 0 0; text-wrap: balance; }
+
+@media (max-width: 740px) {
+  .pf-orbit { width: min(100% - 48px, 480px); margin-bottom: 144px; }
+  .pf-orbit .section-title { font-size: clamp(22px, 6.6vw, 36px); line-height: 1.05; }
+  .pf-orbit__ring--1 { inset: 19%; }
+  .pf-orbit__tool { width: 44px; }
+  .pf-orbit__copy { position: absolute; margin: 0; top: calc(100% + 44px); width: min(115%, 320px); }
+  .pf-orbit__copy .body-text { font-size: 16px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pf-orbit__tool { transition: box-shadow .2s, border-color .2s; }
+}

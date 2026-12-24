@@ -1,0 +1,91 @@
+.pf-quotes { background: var(--paper); color: var(--ink); }
+.pf-quotes__feature { text-align: center; }
+.pf-quotes__feature .section-title {
+  max-width: 820px;
+  margin: 0 auto 28px;
+  text-wrap: balance;
+}
+.pf-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.pf-author strong { display: block; color: var(--ink); font-weight: 600; font-size: 15px; }
+.pf-author__portrait {
+  display: block;
+  width: 44px;
+  aspect-ratio: 1;
+  flex: none;
+  border-radius: 50%;
+  overflow: hidden;
+}
+.pf-author__portrait > * { width: 100%; height: 100%; object-fit: cover; }
+.pf-quotes__feature .pf-author { flex-direction: column; }
+.pf-quotes__feature .pf-author__portrait { width: 58px; }
+.pf-quotes__reel { margin: 54px auto 0; max-width: 1480px; }
+.pf-quotes__window {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+}
+.pf-quotes__track {
+  display: flex;
+  width: max-content;
+  animation: pf-reel 56s linear infinite;
+}
+@keyframes pf-reel {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+.pf-quotes__group {
+  display: flex;
+  min-width: min(100vw, 1480px);
+  gap: 18px;
+  padding-right: 18px;
+  justify-content: space-evenly;
+}
+.pf-quotes__card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  width: min(356px, 82vw);
+  padding: 28px;
+  border-radius: 20px;
+  background: white;
+  font-size: 18px;
+  line-height: 1.46;
+  letter-spacing: -.02em;
+}
+.pf-quotes__reel button {
+  margin: 24px auto 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: white;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.pf-quotes__reel button:hover { color: var(--accent); border-color: currentColor; }
+.pf-quotes__window:focus-within .pf-quotes__track { animation-play-state: paused; }
+.pf-quotes--compact .pf-quotes__reel { margin-top: 28px; }
+.pf-quotes--compact .pf-quotes__card { padding: 20px; font-size: 16px; gap: 20px; }
+@media (hover: hover) {
+  .pf-quotes__window:hover .pf-quotes__track { animation-play-state: paused; }
+}
+@media (max-width: 640px) {
+  .pf-quotes__window { mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent); }
+  .pf-quotes__card { padding: 22px; font-size: 16px; }
+  .pf-quotes__group { gap: 12px; padding-right: 12px; }
+  .pf-quotes__reel { margin-top: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pf-quotes__window { overflow-x: auto; mask-image: none; padding: 0 20px 14px; }
+  .pf-quotes__track { animation: none; }
+  .pf-quotes__group[aria-hidden='true'], .pf-quotes__reel button { display: none; }
+}
