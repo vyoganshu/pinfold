@@ -1,0 +1,39 @@
+@import "tailwindcss";
+@font-face{font-family:Geist;src:url('/geist.woff2') format('woff2');font-weight:100 900;font-display:swap}
+:root{
+  --accent:#304FE3; --tint:#E9EEFF; --paper:#F6F8FC; --ink:#141C2B;
+  --line:#DBDFE8; --muted:#59647A; --deep:#0C1738;
+  --sky:#3B5B9E; --glow:#F6A977; --horizon:#FFDEBD;
+  --hotel:url('/sola.jpg');
+  --nav-h:96px;
+  --ease:cubic-bezier(.22,1,.36,1);
+  font-family:Geist,Arial,sans-serif;color:var(--ink);background:white;
+  font-synthesis:none;-webkit-font-smoothing:antialiased
+}
+html{scroll-behavior:smooth}
+:where(section[id]){scroll-margin-top:80px}
+body{margin:0}
+button,summary{cursor:pointer}
+button,a,summary{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #829cff;outline-offset:4px}
+::selection{color:white;background:var(--accent)}
+.shell{width:min(90%,1120px);margin-inline:auto}
+.section-space{padding-block:clamp(64px,7.6vw,104px)}
+.section-title{font-size:clamp(36px,4.3vw,56px);line-height:1.065;font-weight:490;letter-spacing:-.056em;text-wrap:balance}
+.body-text{font-size:17px;line-height:1.54;color:var(--muted);letter-spacing:-.018em}
+.pf-brand{display:inline-flex;justify-self:start;align-items:center;gap:7px;font-size:25px;font-weight:620;letter-spacing:-.058em;line-height:1.15}
+.pf-btn{font-size:15px;font-weight:520;letter-spacing:-.022em;border:1px solid transparent;transition:transform .22s var(--ease),filter .22s,background .22s;white-space:nowrap}
+.pf-btn:hover{transform:translateY(-2px);filter:brightness(.96)}
+.pf-btn:active{transform:none}
+.pf-sm{padding:0 20px;height:43px}
+.pf-md{padding:0 23px;height:50px}
+.pf-light{background:#fff;color:var(--ink);box-shadow:0 2px 8px #05123112}
+.pf-dark{background:var(--ink);color:white}
+.pf-primary{background:var(--accent);color:white}
+.pf-outline{background:#09193375;color:#fff;border-color:#ffffff95;backdrop-filter:blur(12px)}
+.pf-outline:hover{background:var(--deep)}
+@media(max-width:570px){.pf-brand{font-size:22px}.body-text{font-size:16px}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:0s!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+}

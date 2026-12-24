@@ -1,0 +1,12 @@
+body:has(.pf-trial[open]){overflow:hidden}
+.pf-trial{position:fixed;inset:0;margin:auto;width:min(520px,92%);max-height:94dvh;border-radius:26px;background:white;color:var(--ink)}
+.pf-trial::backdrop{background:#07163699;backdrop-filter:blur(7px)}
+.pf-trial>div{padding:clamp(18px,4vw,32px)}
+.pf-trial h2{font-size:24px;letter-spacing:-.04em;font-weight:530}
+.pf-trial p,.pf-trial small{color:var(--muted);font-size:15px}
+.pf-trial small{display:block;font-size:13px;margin-top:14px}
+.pf-photo{display:block;position:relative;width:100%;aspect-ratio:1.85;background:var(--hotel) center/cover;border-radius:14px;cursor:crosshair;margin:20px 0}
+.pf-photo:disabled{cursor:auto}
+.pf-photo span{position:absolute;transform:translate(-50%,-65%);display:grid;place-items:center;background:var(--accent);border:2px solid white;border-radius:50% 50% 50% 5%;color:white;font-size:14px;font-weight:560;width:34px;height:34px;box-shadow:0 3px 14px #121f4350}
+.pf-trial textarea,.pf-trial blockquote{display:block;border:1px solid var(--line);padding:14px;width:100%;border-radius:14px;margin-bottom:14px;overflow-wrap:anywhere}
+.pf-trial .pf-btn:disabled{opacity:.5;cursor:default}
