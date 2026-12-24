@@ -1,0 +1,76 @@
+name: Publish Pinfold
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: pinfold-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci && npm run build
+      - name: Package individual sections
+        run: bash sections.sh
+      - name: Render social card
+        run: |
+          npm run preview &
+          curl --retry 15 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:7856/ >/dev/null
+          google-chrome --headless --disable-gpu --hide-scrollbars --window-size=1200,630 --virtual-time-budget=3000 --screenshot="$PWD/dist/preview.png" http://127.0.0.1:7856/
+          test -s dist/preview.png
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+      - name: Export public branch for offline development
+        if: github.event_name == 'workflow_dispatch'
+        run: git bundle create pinfold.bundle refs/heads/main
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch'
+        with:
+          name: pinfold-source-history
+          path: pinfold.bundle
+          retention-days: 1
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: publish
+  showcase:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: npm ci && npm run standalone
+      - run: npm install --no-save --package-lock=false playwright@1.56.1 && npx playwright install ffmpeg
+      - run: node showcase.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pinfold-showcase
+          path: pinfold.webm
+          retention-days: 7
