@@ -1,5 +1,12 @@
 # Pinfold
 
+[**Live demo ↗**](https://vyoganshu.github.io/pinfold/) · [![MIT license](https://img.shields.io/badge/license-MIT-304FE3)](LICENSE)
+
+[![Pinfold landing page and interactive design review demo](https://vyoganshu.github.io/pinfold/preview.png)](https://vyoganshu.github.io/pinfold/)
+
+**Download a section** · [Hero and review demo](https://vyoganshu.github.io/pinfold/sections/hero.zip) · [Features](https://vyoganshu.github.io/pinfold/sections/features.zip) · [Pricing](https://vyoganshu.github.io/pinfold/sections/pricing.zip) · [Setup](SECTIONS.md)
+
+
 A free React + TypeScript landing page built with Vite, Tailwind CSS, Framer Motion and a local shadcn/ui button. Use the whole page or import individual sections.
 
 Pinfold is a fictional design feedback product. Everything runs in the browser. The trial lets someone place a pin, add a comment and edit it. Closing the dialog clears the note.
