@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env*
+ANTIGRAVITY.md
+BUILD-IN-PUBLIC.md
+*.log
+.vercel/
+.DS_Store
